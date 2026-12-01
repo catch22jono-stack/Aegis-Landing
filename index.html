@@ -129,6 +129,12 @@
     .site-foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
     .site-foot a{color:var(--ink);text-decoration:none}
     .site-foot a:hover{color:var(--gold)}
+    .site-foot .social-links{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1rem}
+    .site-foot .social-link{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%;color:var(--ink-muted);transition:color .2s ease,background-color .2s ease}
+    .site-foot .social-link:hover{color:var(--gold);background:var(--plum-3)}
+    .site-foot .social-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .site-foot .social-link svg{display:block;width:1.25rem;height:1.25rem;flex:none}
+    @media (prefers-reduced-motion:reduce){.site-foot .social-link{transition:none}}
   </style>
 </head>
 <body>
@@ -200,6 +206,14 @@
       <span>© 2026 Aegis. All rights reserved.</span>
       <span><a href="mailto:contactus@aegisproject.net">contactus@aegisproject.net</a></span>
     </div>
+    <nav class="social-links" aria-label="Aegis Bank social media">
+      <a class="social-link" href="https://www.linkedin.com/company/aegisbank/" target="_blank" rel="noopener noreferrer" aria-label="Aegis Bank on LinkedIn (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96C2 21.32 2.69 22 3.55 22h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.46 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.29 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.51v5.26Z"/></svg>
+      </a>
+      <a class="social-link" href="https://www.instagram.com/aegisbank" target="_blank" rel="noopener noreferrer" aria-label="Aegis Bank on Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
   </div>
 </footer>
 

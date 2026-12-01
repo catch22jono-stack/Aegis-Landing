@@ -324,15 +324,18 @@
       z-index: -1;
       overflow: hidden;
       pointer-events: none;
+      --forest-position: 51% 49%;
+      background: url('/contact-forest-wide-poster.jpg') var(--forest-position) / cover no-repeat;
     }
     .contact-backdrop video {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 51% 49%;
-      filter: saturate(.74);
+      object-position: var(--forest-position);
+      opacity: 0;
     }
+    .contact-backdrop.has-frame video { opacity: 1; }
     .contact-backdrop::after {
       content: '';
       position: absolute;
@@ -355,14 +358,21 @@
       cursor: pointer;
     }
     .video-control:hover { border-color: #f3eef8a6; background: #130b2040; color: var(--ink); }
-    @media (max-width: 640px) {
-      .contact-backdrop video {
-        height: 127%;
-        object-position: 48% 50%;
-        transform: translateY(-21%);
+    @media (max-width: 899px) {
+      .contact-backdrop {
+        bottom: auto;
+        height: min(100%, max(100svh, 58vw));
       }
       .contact-backdrop::after {
-        background: linear-gradient(180deg, #130b20cc, #130b20a8 36%, #130b20bd 70%, #130b20ec);
+        background: linear-gradient(180deg, #130b20ad, #130b207d 30%, #130b20a3 55%, var(--plum));
+      }
+    }
+    @media (max-width: 899px) and (orientation: portrait) {
+      .contact-backdrop {
+        height: min(100%, max(70svh, 125vw));
+        max-height: 56rem;
+        --forest-position: 50% 44%;
+        background-image: url('/contact-forest-portrait-poster.jpg');
       }
     }
     /* Three full-height chapters. Taller content and the footer stay scrollable. */
@@ -549,9 +559,7 @@
 
   <section class="contact story-scene" id="contact" aria-labelledby="contact-title">
     <div class="contact-backdrop" aria-hidden="true">
-      <video id="contact-background" muted loop playsinline preload="none" poster="/contact-forest-poster.jpg">
-        <source src="/contact-forest.mp4" type="video/mp4">
-      </video>
+      <video id="contact-background" muted loop playsinline preload="auto"></video>
     </div>
     <div class="wrap grid">
       <div data-beat>
@@ -1222,18 +1230,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 <script>
 (() => {
-  const section = document.getElementById('contact');
   const video = document.getElementById('contact-background');
+  const backdrop = video.parentElement;
   const button = document.getElementById('contact-background-control');
   if (!video.canPlayType('video/mp4') || !('IntersectionObserver' in window)) return;
 
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const portrait = matchMedia('(max-width: 899px) and (orientation: portrait)');
   let inView = false;
   let animationEnabled = !preference.matches;
   video.muted = true;
-  video.defaultPlaybackRate = 0.5;
-  video.playbackRate = 0.5;
   button.hidden = false;
+
+  function prepareVideo() {
+    if (video.hasAttribute('src')) return;
+    video.src = portrait.matches ? '/contact-forest-portrait.mp4' : '/contact-forest-wide.mp4';
+    button.hidden = false;
+  }
 
   function updateButton() {
     button.textContent = video.paused ? 'Play background' : 'Pause background';
@@ -1245,26 +1258,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       updateButton();
       return;
     }
+    prepareVideo();
     video.play().catch(updateButton);
   }
 
-  const observer = new IntersectionObserver(([entry]) => {
+  const warmup = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && animationEnabled && !document.hidden) prepareVideo();
+  }, { rootMargin: '280px 0px' });
+  warmup.observe(backdrop);
+
+  const playback = new IntersectionObserver(([entry]) => {
     inView = entry.intersectionRatio >= 0.12;
     syncPlayback();
   }, { threshold: 0.12 });
+  playback.observe(backdrop);
 
-  observer.observe(section);
   button.addEventListener('click', () => {
     animationEnabled = video.paused;
     if (animationEnabled) inView = true;
     syncPlayback();
   });
+  video.addEventListener('loadeddata', () => backdrop.classList.add('has-frame'));
   video.addEventListener('play', updateButton);
   video.addEventListener('pause', updateButton);
-  video.addEventListener('error', () => { button.hidden = true; });
+  video.addEventListener('error', () => {
+    backdrop.classList.remove('has-frame');
+    button.hidden = true;
+  });
   document.addEventListener('visibilitychange', syncPlayback);
   preference.addEventListener('change', () => {
     animationEnabled = !preference.matches;
+    syncPlayback();
+  });
+  portrait.addEventListener('change', () => {
+    backdrop.classList.remove('has-frame');
+    button.hidden = false;
+    if (video.hasAttribute('src')) {
+      video.removeAttribute('src');
+      video.load();
+    }
     syncPlayback();
   });
 })();

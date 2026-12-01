@@ -341,17 +341,29 @@
     }
     .contact.story-scene .panel { background: #1e1332f5; }
     .video-control {
-      margin-top: .9rem;
+      position: relative;
+      isolation: isolate;
+      margin-top: .65rem;
       min-height: 44px;
-      border: 1px solid #f3eef838;
+      border: 0;
       border-radius: 999px;
-      background: #130b2024;
+      background: transparent;
       color: #f3eef8d9;
-      padding: .25rem .9rem;
-      font: 500 .8rem var(--sans);
+      padding: 0 .7rem;
+      font: 400 .75rem var(--sans);
       cursor: pointer;
     }
-    .video-control:hover { border-color: #f3eef8a6; background: #130b2040; color: var(--ink); }
+    .video-control::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 7px 0;
+      border: 1px solid #f3eef828;
+      border-radius: inherit;
+      background: #130b201a;
+    }
+    .video-control:hover { color: var(--ink); }
+    .video-control:hover::before { border-color: #f3eef87a; background: #130b2033; }
     @media (max-width: 899px) {
       .contact-backdrop {
         bottom: auto;

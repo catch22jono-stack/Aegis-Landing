@@ -383,37 +383,15 @@
       scroll-margin-bottom: var(--footer-depth, 0px);
     }
     /* A quiet directional cue at the end of each of the first two chapters. */
-    .chapter-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .7rem;
-      min-height: 44px;
-      color: var(--gold);
-      font-size: .91rem;
-      font-weight: 500;
-      letter-spacing: .025em;
-      text-decoration: none;
-    }
-    .chapter-arrow {
-      display: grid;
-      place-items: center;
-      width: 2rem;
-      height: 2rem;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-      font-size: 1.06rem;
-      line-height: 1;
-      transition: transform .24s ease;
-    }
-    .chapter-link:hover .chapter-arrow { transform: translateY(3px); }
     .focus-next { display: flex; justify-content: flex-end; margin-top: 1rem; }
-    .focus-next .chapter-link { color: #654b71; }
 
     .hero-next {
       position: absolute;
       z-index: 1;
       right: max(1.5rem, calc((100% - 1180px) / 2));
       bottom: clamp(1.35rem, 4.5svh, 2.75rem);
+    }
+    .section-cue {
       display: inline-grid;
       justify-items: center;
       gap: .26rem;
@@ -426,14 +404,16 @@
       letter-spacing: .035em;
       text-decoration: none;
     }
-    .hero-next svg {
+    .section-cue svg {
       display: block;
       width: 7rem;
       height: auto;
       transition: transform .24s ease;
     }
     .hero-next:hover { color: #f2d695; }
-    .hero-next:hover svg { transform: translateY(3px); }
+    .section-cue:hover svg { transform: translateY(3px); }
+    .focus-next .section-cue { color: #654b71; }
+    .focus-next .section-cue:hover { color: #422751; }
 
     .focus-watermark {
       position: absolute;
@@ -460,28 +440,31 @@
       stroke-dashoffset: var(--trace-offset, 1);
     }
     .watermark-enabled .focus-watermark.is-tracing path {
-      transition: stroke-dashoffset 940ms cubic-bezier(.22,.64,.29,1);
+      transition: stroke-dashoffset 1800ms cubic-bezier(.30,.35,.38,1);
     }
+    /* The first draw gets 1.8s to finish plus a 4s hold. Each replay uses 3s
+       for the staggered strokes and then holds the completed mark for 4s. */
     .watermark-enabled .focus-watermark.is-replaying path {
-      animation: watermark-redraw 3s ease-out 3s infinite;
+      animation: watermark-redraw 7s linear 5.8s infinite;
     }
-    .watermark-enabled .focus-watermark.is-replaying path:nth-child(2) { animation-delay: 3.14s; }
-    .watermark-enabled .focus-watermark.is-replaying path:nth-child(3) { animation-delay: 3.27s; }
-    .watermark-enabled .focus-watermark.is-replaying path:nth-child(4) { animation-delay: 3.4s; }
+    .watermark-enabled .focus-watermark.is-replaying path:nth-child(2) { animation-delay: 6s; }
+    .watermark-enabled .focus-watermark.is-replaying path:nth-child(3) { animation-delay: 6.2s; }
+    .watermark-enabled .focus-watermark.is-replaying path:nth-child(4) { animation-delay: 6.4s; }
     @keyframes watermark-redraw {
       0% { stroke-dashoffset: 0; opacity: var(--line-opacity, 1); }
-      7% { stroke-dashoffset: 0; opacity: 0; }
-      7.05% { stroke-dashoffset: 1; opacity: 0; }
-      15% { opacity: var(--line-opacity, 1); }
-      46%, 100% { stroke-dashoffset: 0; opacity: var(--line-opacity, 1); }
+      3.5% { stroke-dashoffset: 0; opacity: 0; }
+      3.55% { stroke-dashoffset: 1; opacity: 0; }
+      8% { opacity: var(--line-opacity, 1); }
+      34.286%, 100% { stroke-dashoffset: 0; opacity: var(--line-opacity, 1); }
     }
     @media (max-width: 640px) {
-      .hero-next { right: 1.25rem; min-width: 7rem; font-size: 1rem; }
-      .hero-next svg { width: 5.9rem; }
+      .hero-next { right: 1.25rem; }
+      .section-cue { min-width: 7rem; font-size: 1rem; }
+      .section-cue svg { width: 5.9rem; }
       .focus-watermark { top: 7.2rem; right: 1rem; width: min(63vw, 18rem); opacity: .30; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-next svg { transition: none; }
+      .section-cue svg { transition: none; }
       .watermark-enabled .focus-watermark path {
         stroke-dasharray: none;
         transition: none;
@@ -514,7 +497,7 @@
         <p class="reveal">Whether you're small business in Utah or Fintech nationwide, be under the protection of Aegis.</p>
       </div>
     </div>
-    <a class="hero-next reveal" href="#focus">
+    <a class="section-cue hero-next reveal" href="#focus">
       <span>Our focus</span>
       <svg viewBox="0 0 112 22" aria-hidden="true" focusable="false">
         <path d="M2 2 L56 19 L110 2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
@@ -554,7 +537,12 @@
         </article>
       </div>
       <div class="focus-next">
-        <a class="chapter-link" href="#contact"><span class="chapter-arrow" aria-hidden="true">↓</span> Contact us</a>
+        <a class="section-cue" href="#contact">
+          <span>Contact us</span>
+          <svg viewBox="0 0 112 22" aria-hidden="true" focusable="false">
+            <path d="M2 2 L56 19 L110 2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
       </div>
     </div>
   </section>

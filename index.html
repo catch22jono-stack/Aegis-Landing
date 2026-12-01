@@ -113,11 +113,6 @@
     @media (min-width:900px){.contact .grid{grid-template-columns:5fr 6fr;gap:5rem;align-items:start}}
     .contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 1.1rem;text-wrap:balance}
     .contact .lead{max-width:var(--measure);color:var(--ink);opacity:.9;margin:0 0 2.2rem;font-size:1.05rem}
-    .contact-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;font-size:.98rem}
-    .contact-list li{display:flex;gap:.8rem;align-items:center;color:var(--ink-muted)}
-    .contact-list a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px}
-    .contact-list a:hover{color:var(--gold)}
-    .contact-list svg{width:1.15rem;height:1.15rem;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
     .panel{background:var(--plum-2);border:1px solid var(--line);border-radius:18px;padding:2rem;box-shadow:0 30px 80px rgba(0,0,0,.35)}
     @media (min-width:640px){.panel{padding:2.5rem}}
@@ -344,7 +339,6 @@
         linear-gradient(180deg, #130b20bd 0%, transparent 25%, transparent 72%, #130b20e0 100%),
         linear-gradient(90deg, #130b20bf 0%, #130b20bd 38%, #1e13327d 70%, #130b209c 100%);
     }
-    .contact.story-scene .contact-list li { color: var(--ink); }
     .contact.story-scene .panel { background: #1e1332f5; }
     .video-control {
       margin-top: .9rem;
@@ -565,9 +559,6 @@
       <div data-beat>
         <h2 id="contact-title">Let's talk about what's ahead.</h2>
         <p class="lead">Interested in learning more about Aegis or exploring a partnership? Send a message and a member of the organizing team will reply.</p>
-        <ul class="contact-list">
-          <li><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><a href="mailto:contactus@aegisproject.net">contactus@aegisproject.net</a></li>
-        </ul>
         <button class="video-control" type="button" id="contact-background-control" hidden>Play background</button>
       </div>
 

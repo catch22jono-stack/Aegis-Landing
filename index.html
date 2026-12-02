@@ -127,12 +127,6 @@
     form{display:grid;gap:1.1rem}
     form .btn{width:100%;margin-top:.4rem}
     .fineprint{font-size:.8rem;color:var(--ink-muted);margin:0}
-    .fineprint a{color:var(--ink)}
-    .sent{text-align:center;padding:2.5rem 0}
-    .sent .ring{width:3.4rem;height:3.4rem;margin:0 auto 1.1rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);background:rgba(212,175,90,.12)}
-    .sent svg{width:1.6rem;height:1.6rem;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .sent h3{font-family:var(--serif);font-weight:400;font-size:1.8rem;margin:0 0 .4rem}
-    .sent p{margin:0;color:var(--ink-muted)}
     [hidden]{display:none!important}
 
     /* ---------- footer ---------- */
@@ -575,7 +569,7 @@
       </div>
 
       <div class="panel" data-beat>
-        <form id="contactForm" action="https://formspree.io/f/xjgabqdr" method="POST" novalidate>
+        <form id="contactForm" action="https://formspree.io/f/xjgabqdr" method="POST">
           <div class="two">
             <div class="field"><label for="first">First name</label><input id="first" name="firstName" type="text" autocomplete="given-name" required /></div>
             <div class="field"><label for="last">Last name</label><input id="last" name="lastName" type="text" autocomplete="family-name" required /></div>
@@ -583,14 +577,8 @@
           <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></div>
           <div class="field"><label for="msg">How can we help?</label><textarea id="msg" name="message" placeholder="Tell us a little about your business or the partnership you have in mind." required></textarea></div>
           <button class="btn btn-solid" type="submit">Send message</button>
-          <p class="fineprint" id="formError" hidden role="alert">We couldn't send your message. Please email <a href="mailto:contactus@aegisproject.net">contactus@aegisproject.net</a> directly.</p>
-          <p class="fineprint">We'll use your details only to respond to this inquiry.</p>
+          <p class="fineprint">We'll use your details only to respond to this inquiry. Formspree will ask you to complete a security check.</p>
         </form>
-        <div class="sent" id="sent" hidden>
-          <div class="ring"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></div>
-          <h3>Message sent</h3>
-          <p>Thank you for reaching out. We'll get back to you shortly.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -618,16 +606,18 @@
   const head=document.getElementById('siteHead');
   const onScroll=()=>head.classList.toggle('scrolled',window.scrollY>24);
   onScroll(); addEventListener('scroll',onScroll,{passive:true});
-  const form=document.getElementById('contactForm');
-  form.addEventListener('submit',async e=>{
-    e.preventDefault(); if(!form.reportValidity())return;
-    const btn=form.querySelector('button[type=submit]'), err=document.getElementById('formError');
-    btn.textContent='Sending…'; btn.disabled=true; err.hidden=true;
-    try{
-      const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
-      if(!r.ok) throw new Error(r.status);
-      form.hidden=true; document.getElementById('sent').hidden=false; form.reset();
-    }catch(_){ err.hidden=false; btn.textContent='Send message'; btn.disabled=false; }
+  const contactForm = document.getElementById('contactForm');
+  const sendButton = contactForm.querySelector('button[type="submit"]');
+  const sendLabel = sendButton.textContent;
+
+  // Let the browser navigate to Formspree's hosted security check.
+  contactForm.addEventListener('submit', () => {
+    sendButton.disabled = true;
+    sendButton.textContent = 'Continuing…';
+  });
+  addEventListener('pageshow', () => {
+    sendButton.disabled = false;
+    sendButton.textContent = sendLabel;
   });
 </script>
 <!-- The original CSS backdrop is visible beneath a temporary layer of vapor particles. -->

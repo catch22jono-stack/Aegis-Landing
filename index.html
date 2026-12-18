@@ -75,6 +75,11 @@
     .brand .name{font-family:var(--sans);font-weight:500;font-size:1.05rem;letter-spacing:.32em;color:var(--ink);padding-left:.32em}
     .brand .legal{display:none;font-size:.8rem;color:var(--ink-muted);margin-left:.9rem;padding-left:.9rem;border-left:1px solid var(--line)}
     @media (min-width:760px){.brand .legal{display:inline}}
+    .head-nav{display:flex;align-items:center;gap:1.4rem}
+    .head-link{font-size:.9rem;font-weight:500;text-decoration:none;color:var(--ink)}
+    .head-link:hover{color:var(--gold)}
+    .head-nav .btn{white-space:nowrap}
+    @media (max-width:519px){.head-link{display:none}}
 
     /* ---------- buttons ---------- */
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:0 1.5rem;border-radius:999px;font-weight:500;font-size:.95rem;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;letter-spacing:.005em}
@@ -494,7 +499,10 @@
       <span class="wordmark"><img src="/logo-shield.png" alt="" width="512" height="512" /></span>
       <span class="legal">Aegis Bank, N.A. (proposed)</span>
     </a>
-    <a class="btn btn-ghost btn-sm" href="#contact">Contact us</a>
+    <nav class="head-nav" aria-label="Primary">
+      <a class="head-link" href="/leadership/">Leadership</a>
+      <a class="btn btn-ghost btn-sm" href="#contact">Contact us</a>
+    </nav>
   </div>
 </header>
 
@@ -589,6 +597,7 @@
     <p class="disclosure">Aegis Bank, N.A. is a proposed national bank in organization. Its application for a national bank charter and federal deposit insurance is pending before the Office of the Comptroller of the Currency and the Federal Deposit Insurance Corporation. Aegis Bank is not yet open for business and does not accept deposits or offer banking products.</p>
     <div class="row">
       <span>© 2026 Aegis. All rights reserved.</span>
+      <span><a href="/leadership/">Leadership</a></span>
       <span><a href="mailto:contactus@aegisproject.net">contactus@aegisproject.net</a></span>
     </div>
     <nav class="social-links" aria-label="Aegis Bank social media">
